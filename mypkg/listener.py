@@ -1,15 +1,30 @@
 import rclpy
 from rclpy.node import Node
-from std_msgs.msg import Int16
+from person_msgs.srv import Query
 
-def cb( msg):
-    node.get_logger().info("Listen: %d" %msg.data)
+def main():
+    rclpy.init()
+    node = Node("listener")
+    client = node.create_client( Query, 'query')
+    while not client.wait_for_service( timeout_sec = 1.0):
+        node.get_logger().info("待機中")
+    req = Query.Request()
+    req.name = "佐藤涼耶"
+    future = client.call_async(req)
 
+    while rclpy.ok():
+        rclpy.spin_once(node)
+        if future.done():
+            try:
+                response = future.result()
+            except:
+                node.get_logger().info('呼び出し失敗')
+            else:
+                node.get_logger().info("age: {}".format(response.age))
 
-rclpy.init()
+            break
+    node.destroy_node()
+    rclpy.shutdown()
 
-node = Node("listener")
-
-sub = node.create_subscription( Int16, "countup", cb, 10)
-
-rclpy.spin( node)
+if  __name__ == '__main__':
+    main()

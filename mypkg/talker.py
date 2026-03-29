@@ -1,22 +1,21 @@
 import rclpy
 from rclpy.node import Node
-from std_msgs.msg import Int16
+from person_msgs.srv import Query
 
-def cd():
-    global n
-    msg = Int16()
-    msg.data = n
-    pub.publish( msg)
-    n += 1
+def cb( request, response):
+   
+    if request.name == "佐藤涼耶":
+        response.age = 24
+    
+    else:
+        response.age = 255
+
+    return response
 
 rclpy.init()
 
 node = Node("talker")  #nodeというオブジェクトを作成
 
-pub = node.create_publisher( Int16, "countup", 10)
-
-n = 0
-
-node.create_timer( 0.5, cd)
+srv = node.create_service( Query, "query", cb)
 
 rclpy.spin( node)
