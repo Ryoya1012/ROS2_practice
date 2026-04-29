@@ -13,7 +13,7 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='ryoyasato',
+    maintainer='Ryoya Sato',
     maintainer_email='satoryoya1012711@gmail.com',
     description='a package for practice: Package description',
     license='BSD-3-Clause: License declaration',
@@ -21,11 +21,12 @@ setup(
         'test': [
             'pytest',
         ],
-    },
+    },   
     entry_points={
         'console_scripts': [
             'talker = mypkg.talker:main',
-            'listener = mypkg.listener:main'
-        ],
+            'listener = mypkg.listener:main',
+            ]
+>>>>>>> origin/main
     },
 )

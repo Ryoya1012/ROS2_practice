@@ -4,11 +4,16 @@
   <name>mypkg</name>
   <version>0.0.0</version>
   <description>a package for practice: Package description</description>
-  <maintainer email="satoryoya1012711@gmail.com">ryoyasato</maintainer>
+  <maintainer email="satoryoya1012711@gmail.com">Ryoya Sato</maintainer>
+
   <license>BSD-3-Clause: License declaration</license>
 
   <exec_depend>rclpy</exec_depend>
   <exec_depend>std_msgs</exec_depend>
+<<<<<<< HEAD
+=======
+  <test_depend>ament_copyright</test_depend>
+>>>>>>> origin/main
   <test_depend>ament_flake8</test_depend>
   <test_depend>ament_pep257</test_depend>
   <test_depend>python3-pytest</test_depend>

@@ -1,5 +1,6 @@
 import rclpy
 from rclpy.node import Node
+<<<<<<< HEAD
 from person_msgs.srv import Query
 
 def cb( request, response):
